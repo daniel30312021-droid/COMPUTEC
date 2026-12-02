@@ -11,7 +11,7 @@ const { enviarEmail } = require('../services/mailer');
 const COOKIE = 'computec_token';
 const cookieOpts = {
   httpOnly: true,
-  sameSite: 'lax',
+  sameSite: IS_PROD ? 'none' : 'lax',
   secure: IS_PROD,
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
